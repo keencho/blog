@@ -28,6 +28,8 @@ if (cfg.mermaid === 'build') {
 const oldPaths: Record<string, string> = {
   // 지난 글 — 새 홈이 이미 글 전부를 연도별로 보여준다
   '/archives': '/',
+  // 글을 다시 쓰면서 주소를 바꿨다 — 이미 나간 주소라 이어둔다
+  '/posts/aws-emulator-scores': '/posts/aws-emulator/',
   // 옛 Chirpy 페이지네이션 — 새 목록은 한 페이지에 전부 있다
   ...Object.fromEntries(
     Array.from({ length: 8 }, (_, i) => [`/page${i + 2}`, '/'] as const),
