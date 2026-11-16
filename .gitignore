@@ -16,3 +16,6 @@ content/drafts/
 
 # 폰트는 저장소에 둔다 (CDN 에 매달리지 않으려고)
 # content/diagrams/*.svg 도 저장소에 둔다 (빌드에서 Playwright 를 빼려고)
+
+# 옵시디언으로 글을 열어보면 생긴다
+.obsidian/
