@@ -3,6 +3,7 @@ import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import { unified } from '@astrojs/markdown-remark';
 import rehypeMermaidCached from './plugins/rehype-mermaid-cached.mjs';
+import rehypeExternalLinks from './plugins/rehype-external-links.mjs';
 import cfg from './blog.config';
 
 // mermaid 는 Astro 코어 기능이 아니다. blog.config.ts 의 mermaid 값으로 고른다.
@@ -10,7 +11,10 @@ import cfg from './blog.config';
 //            (독자가 받는 JS 0 · 빌드에 Playwright 불필요)
 //   'client' 브라우저에서 그린다. mermaid JS 를 받아야 한다
 //   'off'    코드블록 그대로
-const rehypePlugins: any[] = [];
+const rehypePlugins: any[] = [
+  // 바깥으로 나가는 링크만 새 탭으로. 내 주소는 cfg.url 로 가려낸다
+  [rehypeExternalLinks, { site: cfg.url }],
+];
 if (cfg.mermaid === 'build') {
   rehypePlugins.push(rehypeMermaidCached);
 }
