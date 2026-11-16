@@ -4,6 +4,7 @@ import sitemap from '@astrojs/sitemap';
 import { unified } from '@astrojs/markdown-remark';
 import rehypeMermaidCached from './plugins/rehype-mermaid-cached.mjs';
 import rehypeExternalLinks from './plugins/rehype-external-links.mjs';
+import rehypeCallout from './plugins/rehype-callout.mjs';
 import cfg from './blog.config';
 
 // mermaid 는 Astro 코어 기능이 아니다. blog.config.ts 의 mermaid 값으로 고른다.
@@ -14,6 +15,8 @@ import cfg from './blog.config';
 const rehypePlugins: any[] = [
   // 바깥으로 나가는 링크만 새 탭으로. 내 주소는 cfg.url 로 가려낸다
   [rehypeExternalLinks, { site: cfg.url }],
+  // > [!NOTE] 같은 인용구를 강조 상자로 (GitHub·옵시디언과 같은 문법)
+  rehypeCallout,
 ];
 if (cfg.mermaid === 'build') {
   rehypePlugins.push(rehypeMermaidCached);

@@ -91,6 +91,46 @@
 }
 .prose th { font-weight: 700; border-bottom-color: var(--ink-faint); }
 
+/* ── 강조 상자 ───────────────────────────────────────
+   `> [!NOTE]` 같은 인용구를 plugins/rehype-callout.mjs 가 이 모양으로 바꾼다.
+   색은 종류마다 하나씩 두되 채도를 낮춰 본문을 밀어내지 않게 한다 */
+.prose .callout {
+  --co: var(--accent);
+  display: flex;
+  gap: 0.7em;
+  margin-block: 0 1.15em;
+  padding: 0.8em 1.1em;
+  border: 0;
+  border-left: 3px solid var(--co);
+  border-radius: 0 5px 5px 0;
+  background: color-mix(in srgb, var(--co) 7%, transparent);
+  color: var(--ink-dim);
+}
+.prose .callout .co-icon {
+  flex: none;
+  margin-top: 0.18em;
+  color: var(--co);
+}
+.prose .callout .co-body > :last-child { margin-bottom: 0; }
+.prose .callout :is(p, ul, ol) { margin-block: 0 0.7em; }
+
+/* 종류별 색 — 밝을 때 */
+.prose .callout-tip       { --co: #2f7d4f; }
+.prose .callout-important { --co: #6b4bb8; }
+.prose .callout-warning   { --co: #a8671a; }
+.prose .callout-caution   { --co: #a93b36; }
+
+/* 어두울 때는 같은 색을 올려 쓴다 (낮은 채도로는 바탕에 묻힌다) */
+:root[data-theme='dark'] .prose .callout-tip       { --co: #6abf8a; }
+:root[data-theme='dark'] .prose .callout-important { --co: #a893e8; }
+:root[data-theme='dark'] .prose .callout-warning   { --co: #d9a05b; }
+:root[data-theme='dark'] .prose .callout-caution   { --co: #e08b86; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .prose .callout-tip       { --co: #6abf8a; }
+  :root:not([data-theme='light']) .prose .callout-important { --co: #a893e8; }
+  :root:not([data-theme='light']) .prose .callout-warning   { --co: #d9a05b; }
+  :root:not([data-theme='light']) .prose .callout-caution   { --co: #e08b86; }
+}
 .prose img {
   display: block;
   margin-inline: auto;
