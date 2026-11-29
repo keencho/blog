@@ -280,10 +280,15 @@
   const safe = (html: string) =>
     esc(html).replace(/&lt;(\/?)mark&gt;/g, '<$1mark>');
 
+  // 주소를 변수로 넘긴다. import('/pagefind/…') 처럼 문자열을 바로 쓰면
+  // @vite-ignore 를 달아도 개발 서버가 미리 그 파일을 찾다가 없어서 화면 전체가 에러가 난다.
+  // (색인은 빌드 뒤에만 생기므로 개발 중엔 없는 게 정상)
+  const PAGEFIND_URL = '/pagefind/pagefind.js';
+
   async function load() {
     if (pagefind) return pagefind;
     if (!loading) {
-      loading = import(/* @vite-ignore */ '/pagefind/pagefind.js')
+      loading = import(/* @vite-ignore */ PAGEFIND_URL)
         .then(async (m: any) => {
           await m.options({ excerptLength: 24 });
           pagefind = m;
