@@ -38,7 +38,11 @@ const oldPaths: Record<string, string> = {
 
 export default defineConfig({
   site: cfg.url,
-  integrations: [mdx(), sitemap()],
+  integrations: [
+    mdx(),
+    // 태그·분류 페이지는 글 목록뿐이라 사이트맵에서 뺀다 (색인 대상은 글과 홈·소개만)
+    sitemap({ filter: (page) => !/\/(tags|categories)(\/|$)/.test(new URL(page).pathname) }),
+  ],
   redirects: oldPaths,
   markdown: {
     // Astro 7 의 기본 처리기(Sätteri)는 rehype 플러그인을 실행하지 않는다
